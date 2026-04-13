@@ -1,0 +1,261 @@
+/* IMPORTS (sempre no topo) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&family=Orbitron:wght@500;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #e0f2fe, #eef2ff, #f8fafc);
+    min-height: 100vh;
+    color: #111827;
+}
+
+/* HEADER */
+header {
+    background: rgba(30, 58, 138, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    height: 42px;
+    background: white;
+    padding: 5px;
+    border-radius: 9px;
+}
+
+.logo h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 1.5px;
+    color: #E0F2FE
+}
+
+/* MENU */
+.nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* LINHA ANIMADA */
+.nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: #93C5FD;
+    transition: 0.3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.nav a:hover {
+    color: #93C5FD;
+}
+
+/* CONTAINER */
+.cards-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARD */
+.card {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: aparecer 0.8s ease forwards;
+    will-change: transform;
+
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* brilho animado */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+    opacity: 0;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* hover INSANO */
+.card:hover {
+    box-shadow:
+        0 0 10px rgba(59, 130, 246, 0.5),
+        0 0 20px rgba(59, 130, 246, 0.4),
+        0 0 40px rgba(59, 130, 246, 0.3);
+}
+
+/* IMAGEM */
+.card img {
+    width: 100%;
+    height: 180px;
+
+    object-fit: contain;
+
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    padding: 15px;
+
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.08) rotate(1deg);
+}
+
+/* CONTEÚDO */
+.card-content {
+    padding: 20px;
+}
+
+/* TÍTULO */
+.card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+.card:hover h2 {
+    color: #3B82F6;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+/* TEXTO */
+.card p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.8;
+}
+
+/* BOTÃO (LINK) */
+.btn {
+    display: inline-block;
+    margin-top: auto;
+    padding: 10px 15px;
+
+    border-radius: 12px;
+    background: linear-gradient(90deg, #2563EB, #60A5FA);
+
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 10px 30px rgba(37, 99, 235, 0.6),
+        0 0 20px rgba(96, 165, 250, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* FOOTER */
+footer {
+    background: #0F172A;
+    padding: 18px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 13px;
+    color: #94A3B8;
+    letter-spacing: 0.6px;
+    transition: 0.3s;
+}
+
+footer span {
+    color: #60A5FA;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.6);
+}
+
+footer p:hover {
+    color: #CBD5F5;
+}
